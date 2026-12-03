@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+salary_insights.db
+.venv/
+env/
+.env
+.DS_Store

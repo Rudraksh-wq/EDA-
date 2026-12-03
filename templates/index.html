@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SalaryLens | EDA & Prediction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    :root{--ink:#dbe7e4;--muted:#8fa5a3;--line:#304347;--paper:#101a1c;--panel:#19272a;--accent:#55cdb5;--accent-soft:#173d39;--warm:#df8a60;--dark:#0e292d}
+    body{background:var(--paper)}.sidebar{background:#0c1719}.metric-card.sand{background:#1d2a2d}.chart-card,.quality-card,.insight-card{background:var(--panel)}.gridline{stroke:#263a3d}.axis{stroke:#506765}.quality-list div{border-color:#304347}.prediction-card{background:#223238}.predict-copy p{color:#abc0bc}.range-note,label{color:#9bb2ae}.top-meta{color:#93aaa7}.subhead,.section-note,.legend,.chart-title span{color:var(--muted)}
+    .light-mode{--ink:#182a2d;--muted:#6c7e80;--line:#d8e0dd;--paper:#f3f5f2;--panel:#fff;--accent:#0b756c;--accent-soft:#dcece5;--warm:#d9794e;--dark:#173638}.light-mode body{background:var(--paper)}.light-mode .sidebar{background:#e9efeb}.light-mode .metric-card.sand{background:#ece8dc}.light-mode .prediction-card{background:#e9e4d7}.light-mode .predict-copy p{color:#66716f}.light-mode .range-note,.light-mode label{color:#7e8178}.light-mode .chart-card,.light-mode .quality-card,.light-mode .insight-card{background:#fff}.light-mode .gridline{stroke:#e1e8e5}.light-mode .axis{stroke:#b8c8c3}
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="noise"></div>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">SL</span><span>Salary<span class="brand-accent">Lens</span></span></div>
+      <div class="side-label">PROJECT</div>
+      <nav><a class="active" href="#overview"><span>01</span> Overview</a><a href="#insights"><span>02</span> Salary pattern</a><a href="#model"><span>03</span> Model check</a><a href="#predict"><span>04</span> Estimate salary</a></nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><div><strong>Dataset loaded</strong><small>35 records · SQLite</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">EXPERIMENT 10 <span class="eyebrow-dot"></span> SALARY ANALYSIS</div><h1>Salary by years of experience</h1><p class="subhead">An exploratory view of 35 observations and one linear model.</p></div><div class="top-meta"><span class="live-dot"></span> 35 RECORDS <span class="divider">|</span><button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme">Light theme</button></div></header>
+      <section id="overview" class="hero-grid">
+        <div class="hero-card"><div class="hero-kicker">MAIN FINDING</div><h2>Salary rises as<br><span>experience increases.</span></h2><p>In this sample, each additional year is associated with an estimated <strong id="slope">—</strong> salary-unit increase.</p><a class="text-link" href="#insights">View the salary pattern</a></div>
+        <div class="metric-card teal"><div class="metric-label">CORRELATION</div><div class="metric-value" id="correlation">—</div><div class="metric-note">Experience ↔ salary</div></div>
+        <div class="metric-card sand"><div class="metric-label">AVERAGE SALARY</div><div class="metric-value" id="avgSalary">—</div><div class="metric-note">Dataset units · median <span id="medianSalary">—</span></div></div>
+      </section>
+      <section class="section" id="insights"><div class="section-head"><div><div class="eyebrow">01 / EXPLORE</div><h2>The relationship at a glance</h2></div><div class="legend"><span class="legend-dot actual"></span> Observed salary <span class="legend-line"></span> Fitted line</div></div>
+        <div class="chart-card"><div class="chart-title"><div><strong>Salary grows with experience</strong><span>Each point represents one observation from the cleaned dataset.</span></div><div class="chart-badge">r = <span id="chartCorr">—</span></div></div><div class="chart-wrap"><svg id="scatter" viewBox="0 0 900 380" role="img" aria-label="Salary by years of experience chart"></svg></div></div>
+      </section>
+      <section class="section analytics-section"><div class="section-head"><div><div class="eyebrow">01.1 / DISTRIBUTIONS</div><h2>How the observations are spread</h2></div><span class="section-note">Three views of the same sample</span></div><div class="analytics-grid"><div class="chart-card mini-card"><div class="chart-title"><div><strong>Salary values</strong><span>Count of records in each salary band.</span></div></div><div class="mini-chart"><svg id="histogram" viewBox="0 0 520 250" role="img" aria-label="Salary distribution histogram"></svg></div></div><div class="chart-card mini-card"><div class="chart-title"><div><strong>Experience bands</strong><span>Number of people in each experience range.</span></div></div><div class="mini-chart"><svg id="experienceBars" viewBox="0 0 520 250" role="img" aria-label="Experience distribution bar chart"></svg></div></div><div class="chart-card mini-card wide-mini"><div class="chart-title"><div><strong>Model errors</strong><span>Actual salary minus estimated salary for each record.</span></div><div class="chart-badge" id="errorBadge">MAE —</div></div><div class="mini-chart"><svg id="residuals" viewBox="0 0 1040 250" role="img" aria-label="Model residuals chart"></svg></div></div></div></section>
+      <section class="insight-grid"><div class="insight-card"><div class="insight-icon">↗</div><div><h3>Strong positive signal</h3><p>Years of experience and salary move together with a high positive correlation.</p></div></div><div class="insight-card"><div class="insight-icon warm">!</div><div><h3>Keep the context</h3><p>This is a small, single-feature dataset. Industry, role, location and education are not included.</p></div></div></section>
+      <section class="section model-section" id="model"><div class="section-head"><div><div class="eyebrow">02 / MODEL CHECK</div><h2>What the line explains</h2></div><span class="model-chip">Linear regression · 80 / 20 split</span></div><div class="model-grid"><div class="model-main"><div class="equation-label">FITTED EQUATION</div><div class="equation">salary = <span id="intercept">—</span> + <span id="slopeEq">—</span> × experience</div><div class="metric-row"><div><span>TEST R²</span><strong id="r2">—</strong></div><div><span>MEAN ABS. ERROR</span><strong id="mae">—</strong></div><div><span>TEST ROWS</span><strong id="testRows">—</strong></div></div></div><div class="quality-card"><div class="quality-label">DATA CHECKS</div><div class="quality-list"><div><span>Missing values</span><strong id="missing">—</strong></div><div><span>Duplicate rows</span><strong id="duplicates">—</strong></div><div><span>Salary outliers</span><strong id="outliers">—</strong></div></div></div></div></section>
+      <section class="section predict-section" id="predict"><div class="prediction-card"><div class="predict-copy"><div class="eyebrow">03 / ESTIMATE</div><h2>Estimate a salary</h2><p>Enter years of experience to calculate the model's salary estimate.</p><div class="range-note">Observed range: <span id="range">—</span> years</div></div><form id="predictForm"><label for="years">Years of experience</label><div class="input-row"><input id="years" type="number" min="0" max="100" step="0.1" value="5"><button type="submit">Calculate salary</button></div><div id="predictionResult" class="result" aria-live="polite">Enter a value from the observed range.</div></form></div></section>
+      <footer><span>SalaryLens / Experiment 10</span><span>Source: Salary_cleaned.csv · Currency not specified</span><span>Scroll to explore ↓</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
